@@ -1,0 +1,1028 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Payal!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #DCC8F5 0%, #DCD1A3 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        section {
+            display: none;
+            min-height: 100vh;
+            padding: 2rem;
+            text-align: center;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .active {
+            display: flex;
+        }
+
+        h1 {
+            font-size: 3rem;
+            color: #8B5FBF;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            font-size: 2rem;
+            color: #8B5FBF;
+            margin-bottom: 1rem;
+        }
+
+        h3 {
+            color: #6B4A8C;
+            margin-bottom: 0.5rem;
+        }
+
+        h4 {
+            color: #6B4A8C;
+            margin-bottom: 1.5rem;
+            font-style: italic;
+            max-width: 800px;
+        }
+
+        p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+            max-width: 800px;
+        }
+
+        button {
+            background: #8B5FBF;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        button:hover {
+            background: #6B4A8C;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Landing Page */
+        #landing {
+            background: linear-gradient(135deg, #DCC8F5 0%, #DCD1A3 100%);
+        }
+
+        #landing h1 {
+            font-size: 4rem;
+            animation: pulse 2s infinite;
+        }
+
+        /* Animation Page */
+        #animation {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #DCC8F5 0%, #DCD1A3 100%);
+        }
+
+        .video-container {
+            margin: 2rem 0;
+        }
+
+        .video-container video {
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            max-width: 100%;
+            height: 340px;
+        }
+
+        .balloon {
+            position: absolute;
+            width: 60px;
+            height: 80px;
+            background: #8B5FBF;
+            border-radius: 50%;
+            bottom: -100px;
+            animation: float 15s ease-in infinite;
+        }
+
+        .balloon:before {
+            content: "";
+            position: absolute;
+            width: 60px;
+            height: 70px;
+            background: inherit;
+            border-radius: 50%;
+            bottom: 10px;
+        }
+
+        .balloon:after {
+            content: "";
+            position: absolute;
+            width: 2px;
+            height: 100px;
+            background: #333;
+            bottom: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 20px;
+            background: #8B5FBF;
+            top: -20px;
+            animation: confetti-fall 5s linear infinite;
+        }
+
+        /* Gallery Page */
+        #gallery {
+            background: linear-gradient(135deg, #DCC8F5 0%, #DCD1A3 100%);
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            max-width: 1200px;
+            margin: 2rem auto;
+        }
+
+        .memory-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+
+        .memory-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .memory-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .memory-card video {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .memory-card .caption {
+            padding: 10px;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .video-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(139, 95, 191, 0.8);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .wishes {
+            max-width: 800px;
+            margin: 2rem auto;
+            text-align: left;
+        }
+
+        .wish {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            border-left: 5px solid #8B5FBF;
+        }
+
+        .wish-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .wish-avatar {
+            width: 60px;
+            height: 60px;
+            background: #8B5FBF;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            margin-right: 15px;
+        }
+
+        .wish-author {
+            font-size: 1.3rem;
+            color: #6B4A8C;
+            font-weight: bold;
+        }
+
+        .wish-date {
+            font-size: 0.9rem;
+            color: #888;
+        }
+
+        .wish-content {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: #555;
+        }
+
+        /* Final Page */
+        #final {
+            background: linear-gradient(135deg, #DCC8F5 0%, #DCD1A3 100%);
+        }
+
+        .gift-box {
+            width: 200px;
+            height: 200px;
+            background: #8B5FBF;
+            margin: 2rem auto;
+            position: relative;
+            border-radius: 10px;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .gift-box:hover {
+            transform: scale(1.05);
+        }
+
+        .gift-box:before {
+            content: "";
+            position: absolute;
+            width: 200px;
+            height: 40px;
+            background: #6B4A8C;
+            top: 80px;
+        }
+
+        .gift-box:after {
+            content: "";
+            position: absolute;
+            width: 40px;
+            height: 200px;
+            background: #6B4A8C;
+            left: 80px;
+        }
+
+        .gift-lid {
+            width: 220px;
+            height: 40px;
+            background: #8B5FBF;
+            position: absolute;
+            top: -40px;
+            left: -10px;
+            border-radius: 10px 10px 0 0;
+        }
+
+        /* Form Page */
+        #form {
+            background: linear-gradient(135deg, #DCC8F5 0%, #DCD1A3 100%);
+        }
+
+        .form-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            max-width: 700px;
+            width: 90%;
+            text-align: left;
+        }
+
+        .form-container h2 {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-container label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: #6B4A8C;
+        }
+
+        .form-container textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #E6D7FF;
+            border-radius: 10px;
+            font-size: 1rem;
+            resize: vertical;
+            min-height: 150px;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-container textarea:focus {
+            outline: none;
+            border-color: #8B5FBF;
+        }
+
+        .form-container input[type="submit"] {
+            background: #8B5FBF;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .form-container input[type="submit"]:hover {
+            background: #6B4A8C;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Animations */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes float {
+            0% {
+                bottom: -100px;
+                transform: translateX(0) rotate(0deg);
+            }
+            100% {
+                bottom: 100vh;
+                transform: translateX(calc(100vw - 100px)) rotate(360deg);
+            }
+        }
+
+        @keyframes confetti-fall {
+            0% {
+                top: -20px;
+                transform: translateX(0) rotate(0deg);
+            }
+            100% {
+                top: 100vh;
+                transform: translateX(calc(100vw - 20px)) rotate(720deg);
+            }
+        }
+
+        /* Music Toggle */
+        .music-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            z-index: 100;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Emoji Styles */
+        .emoji {
+            font-size: 2rem;
+            margin: 0 5px;
+            display: inline-block;
+        }
+
+        .emoji-section {
+            margin: 20px 0;
+        }
+
+        /* Gift Reveal Animation */
+        .gift-reveal {
+            animation: giftReveal 1s ease-out;
+        }
+
+        @keyframes giftReveal {
+            0% { transform: scale(0.8); opacity: 0; }
+            70% { transform: scale(1.1); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Success Message */
+        .success-message {
+            background: #C8E6C9;
+            color: #2E7D32;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            display: none;
+        }
+
+        /* Special Message */
+        .special-message {
+            background: linear-gradient(135deg, #8B5FBF 0%, #6B4A8C 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+            max-width: 600px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .special-message h3 {
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            h2 {
+                font-size: 1.8rem;
+            }
+            
+            .gallery {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+            
+            .emoji {
+                font-size: 1.5rem;
+            }
+            
+            .wish-avatar {
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+            }
+            
+            .video-container video {
+                height: 250px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            h2 {
+                font-size: 1.5rem;
+            }
+            
+            .gallery {
+                grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+            }
+            
+            .video-container video {
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Music Toggle -->
+    <div class="music-toggle" id="musicToggle">
+        <span>🎵</span>
+    </div>
+
+    <!-- Landing Page -->
+    <section id="landing" class="active">
+        <h1>Birthday Surprise!</h1>
+        <p>A special celebration just for you!</p>
+        <div class="emoji-section">
+            <span class="emoji">🎂</span>
+            <span class="emoji">🎈</span>
+            <span class="emoji">🎁</span>
+        </div>
+        <button id="startBtn">Click to Start Your Surprise!</button>
+    </section>
+
+    <!-- Animation & Greeting Page -->
+    <section id="animation">
+        <div class="video-container">
+            <video controls width="600" height="340">
+                <source src="/bdayy/asset/happy birthday.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+        <h1>Happy Birthday, <span id="birthdayName">Payal</span>!</h1>
+        <p>You deserve all the happiness in the world today!</p>
+        
+        <div class="emoji-section">
+            <span class="emoji">🎈</span>
+            <span class="emoji">🎂</span>
+            <span class="emoji">🎁</span>
+        </div>
+        
+        <button id="toGalleryBtn">See Our Memories</button>
+        
+        <!-- Balloons and confetti will be generated by JavaScript -->
+    </section>
+
+    <!-- Photo / Memory Gallery + Wishes Section -->
+    <section id="gallery">
+        <h2>Our Precious Memories</h2>
+        
+        <h3>Best Together</h3>
+        <h4>so yha pe jo bhi photo ke nichhe likha hua hai mujhe whi yaad aata wo photos dekh kar. HAHAHA</h4>
+        <div class="gallery">
+            <div class="memory-card">
+                <img src="asset/sherr.jpg" alt="strong girl">
+                <div class="caption">whenever i see this image bas ek hi baat aati hai "shabass, Mere Sher puttar"</div>
+            </div>
+            <div class="memory-card">
+                <img src="asset/pretty.jpg" alt="pretty girl">
+                <div class="caption">oh my god , tum bahut sundar lag rhi thi apni mammi ki saree me</div>
+            </div>
+            <div class="memory-card">
+                <img src="asset/cutie.jpg" alt="summer cutie">
+                <div class="caption">yrr pta mera na ye jo straw wala hai na isme chai peene ka man karta tha</div>
+            </div>
+            <div class="memory-card">
+                <img src="asset/trampo.jpg" alt="Camping">
+                <div class="caption">yrr hamesha khush rahoo bas that's shit</div>
+            </div>
+            <div class="memory-card">
+                <img src="asset/andhi.jpg" alt="Last Birthday">
+                <div class="caption">literally isme lag kisi ladki ko study table se uthkar aayi hai 15 min ke break par. but it's cute bhaii</div>
+            </div>
+            <div class="memory-card">
+                <img src="C:\Users\charu\payal's bday\asset\jigar ka tukda.jpg" alt="New Year">
+                <div class="caption">You are not my Best friend, you are my "jigar ka tukda"</div>
+            </div>
+            <div class="memory-card">
+                <img src="asset/hamrahi.jpg" alt="Graduation">
+                <div class="caption">Yrr this photo give me an instinct feeling of "forever friendship"</div>
+            </div>
+            <div class="memory-card">
+                <video>
+                    <source src="C:\Users\charu\payal's bday\pyari.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <div class="video-overlay">▶</div>
+                <div class="caption">My pyari Payal!</div>
+            </div>
+        </div>
+        
+        <h3>More Beautiful Memories</h3>
+        <div class="gallery">
+            <div class="memory-card">
+                <img src="asset/WhatsApp Image 2025-11-30 at 00.58.53_0a19b3c2.jpg" alt="Memory 1">
+                <div class="caption">Remember that "dekha chauk gyi madam after watching your status on my birthday"</div>
+            </div>
+            <div class="memory-card">
+                <img src="asset/WhatsApp Image 2025-11-30 at 00.58.53_01d6ad3b.jpg" alt="Memory 2">
+                <div class="caption"> aree betiii ye sab kya seekh liya!</div>
+            </div>
+            <div class="memory-card">
+                <img src="asset/WhatsApp Image 2025-11-30 at 00.58.53_2e236289.jpg" alt="Memory 3">
+                <div class="caption"> hello dosto, aaj mai apne papa ke ghar aayi hui hu</div>
+            </div>
+            <div class="memory-card">
+                <img src="asset/WhatsApp Image 2025-11-30 at 00.58.53_5a00de08.jpg" alt="Memory 4">
+                <div class="caption">creativity to bhaii manna padega</div>
+            </div>
+            <div class="memory-card">
+                <img src="asset/WhatsApp Image 2025-11-30 at 00.58.53_5d126c0f.jpg" alt="Memory 5">
+                <div class="caption">are wo jab humne raat me video call ki thi 2 bje aut tum so ke uthi uske hum dono ne sunglasses lgaye the jo tirahe par se liye the</div>
+            </div>
+            <div class="memory-card">
+                <img src="asset/WhatsApp Image 2025-11-30 at 00.58.53_7ae2a8df.jpg" alt="Memory 6">
+                <div class="caption">thandi to aa gyi haii sach me!</div>
+            </div>
+            <div class="memory-card">
+                <img src="asset/WhatsApp Image 2025-11-30 at 00.58.53_8caaf446.jpg" alt="Memory 7">
+                <div class="caption">hayee, kitni masoom bachhi hai (imagine this in the voice of shahana (arsal's mummy of suno chanda))</div>
+            </div>
+            <div class="memory-card">
+                <img src="asset/WhatsApp Image 2025-11-30 at 00.58.53_9bb9263c.jpg" alt="Memory 8">
+                <div class="caption">AMI JE TOMAR !</div>
+            </div>
+            <div class="memory-card">
+                <img src="asset/WhatsApp Image 2025-11-30 at 00.58.53_36c92488.jpg" alt="Memory 9">
+                <div class="caption">Level sabke niklenge</div>
+            </div>
+            <div class="memory-card">
+                <img src="asset/WhatsApp Image 2025-11-30 at 00.58.53_37db0e37.jpg" alt="Memory 10">
+                <div class="caption">are mota bhen</div>
+            </div>
+        </div>
+        <div class="gallery">
+            <div class="memory-card">
+                <img src="asset/mela.jpg" alt="Coffee Shop">
+                <div class="caption">melaaaa</div>
+            </div>
+            <div class="memory-card">
+                <img src="asset/WhatsApp Image 2025-11-29 at 23.12.01_d0bacd35.jpg" alt="Cooking">
+                <div class="caption">are sasti shanti priya , hehehehe</div>
+            </div>
+        </div>
+        <div class="gallery">
+            <div class="memory-card">
+                <video>
+                    <source src="asset/WhatsApp Video 2025-11-30 at 00.58.53_dfce969c.mp4" type="video/mp4">
+                </video>
+                <div class="video-overlay">▶</div>
+                <div class="caption">so funny</div>
+            </div>
+            <div class="memory-card">
+                <video>
+                    <source src="asset/WhatsApp Video 2025-11-30 at 00.58.53_cbe6280a.mp4" type="video/mp4">
+                </video>
+                <div class="video-overlay">▶</div>
+                <div class="caption">isme to tum kya hi lag rhi ho khekhekhe</div>
+            </div>
+            <div class="memory-card">
+                <video>
+                    <source src="asset/WhatsApp Video 2025-11-30 at 00.58.53_a4afa584.mp4" type="video/mp4">
+                </video>
+                <div class="video-overlay">▶</div>
+                <div class="caption">ha bhaii pta chal gya cake tasty haii</div>
+            </div>
+            <div class="memory-card">
+                <video>
+                    <source src="asset/WhatsApp Video 2025-11-30 at 00.58.53_66729ee8.mp4" type="video/mp4">
+                </video>
+                <div class="video-overlay">▶</div>
+                <div class="caption">aisa lag rha kaam wali ko kisi ne beech me disturb kar diya , hehehhahahuhuhu</div>
+            </div>
+            <div class="memory-card">
+                <img src="asset/WhatsApp Image 2025-11-30 at 00.58.53_f102c306.jpg" alt="WhatsApp Memory">
+                <div class="caption">ispe to mai kya hi bolu</div>
+            </div>
+            <div class="memory-card">
+                <img src="asset/WhatsApp Image 2025-11-30 at 00.58.53_f93c4563.jpg" alt="WhatsApp Memory">
+                <div class="caption">are wo jab humne raat me video call ki thi 2 bje aut tum so ke uthi uske hum dono ne sunglasses lgaye the jo tirahe par se liye the</div>
+            </div>
+            <div class="memory-card">
+                <img src="asset/WhatsApp Image 2025-11-30 at 00.58.53_f54fa099.jpg" alt="WhatsApp Memory">
+                <div class="caption">are mai to thak gyi , hansaben</div>
+            </div>
+            <div class="memory-card">
+                <img src="asset/WhatsApp Image 2025-11-30 at 00.58.53_ebd020b6.jpg" alt="WhatsApp Memory">
+                <div class="caption">hein ji?</div>
+            </div>
+            <div class="memory-card">
+                <img src="asset/WhatsApp Image 2025-11-30 at 00.58.53_e344a099.jpg" alt="WhatsApp Memory">
+                <div class="caption">ab jo mai karke dikhaunga na, wo dekho</div>
+            </div>
+            <div class="memory-card">
+                <img src="asset/WhatsApp Image 2025-11-30 at 00.58.53_e91b8006.jpg" alt="WhatsApp Memory">
+                <div class="caption">dipali ye jo bhi tumne likha hai bahut pyara hai ,</div>
+            </div>
+            <div class="memory-card">
+                <img src="asset/WhatsApp Image 2025-11-30 at 00.58.53_d352433d.jpg" alt="WhatsApp Memory">
+                <div class="caption">good hair day</div>
+            </div>
+            <div class="memory-card">
+                <img src="asset/WhatsApp Image 2025-11-30 at 00.58.53_d14b8d32.jpg" alt="WhatsApp Memory">
+                <div class="caption">12 walo ka farewell , yaad haii</div>
+            </div>
+            <div class="memory-card">
+                <img src="asset/WhatsApp Image 2025-11-30 at 00.58.53_d5e68467.jpg" alt="WhatsApp Memory">
+                <div class="caption">Beautiful memory 9</div>
+            </div>
+            <div class="memory-card">
+                <img src="asset/WhatsApp Image 2025-11-30 at 00.58.53_cabf5c85.jpg" alt="WhatsApp Memory">
+                <div class="caption">is photo ko dekh ke to has lo phle tum</div>
+            </div>
+            <div class="memory-card">
+                <img src="asset/WhatsApp Image 2025-11-30 at 00.58.53_bf59569d.jpg" alt="WhatsApp Memory">
+                <div class="caption">aesthetic</div>
+            </div>
+            <div class="memory-card">
+                <img src="asset/WhatsApp Image 2025-11-30 at 00.58.53_bd3b21a7.jpg" alt="WhatsApp Memory">
+                <div class="caption">yaaawwwrrr, ye photo me na itni jyada itni jyada innocent lagti ho jitni ho nhi, HAHAHA</div>
+            </div>
+            <div class="memory-card">
+                <img src="asset/WhatsApp Image 2025-11-30 at 00.58.53_b54400c9.jpg" alt="WhatsApp Memory">
+                <div class="caption">two cuties in one frame</div>
+            </div>
+            <div class="memory-card">
+                <img src="asset/WhatsApp Image 2025-11-30 at 00.58.53_aeed2ecf.jpg" alt="WhatsApp Memory">
+                <div class="caption">are ma mujhe dikhai de rha h (hrithik  roshan ki awaaj me)</div>
+            </div>
+            <div class="memory-card">
+                <img src="asset/WhatsApp Image 2025-11-30 at 00.58.53_acf0661c.jpg" alt="WhatsApp Memory">
+                <div class="caption">meri ek achhi si photo kheecho</div>
+            </div>
+            <div class="memory-card">
+                <img src="asset/WhatsApp Image 2025-11-30 at 00.58.53_a0c917b1.jpg" alt="WhatsApp Memory">
+                <div class="caption">isme to tumhi btao kya khna chah rhi ho</div>
+            </div>
+            <div class="memory-card">
+                <img src="asset/WhatsApp Image 2025-11-30 at 00.58.53_a0ad31e7.jpg" alt="WhatsApp Memory">
+                <div class="caption">sach me tum badi ho gyi ho?</div>
+            </div>
+            <div class="memory-card">
+                <img src="asset/WhatsApp Image 2025-11-30 at 00.58.53_966515f5.jpg" alt="WhatsApp Memory">
+                <div class="caption">mera to life itna kharab ho gya itna kharab ho gya </div>
+            </div>
+            <div class="memory-card">
+                <img src="asset/WhatsApp Image 2025-11-30 at 00.58.53_737305ee.jpg" alt="WhatsApp Memory">
+                <div class="caption">Aaj mai upar aasman niche, ohoooo</div>
+            </div>
+            <div class="memory-card">
+                <img src="asset/WhatsApp Image 2025-11-30 at 00.58.53_5402c971.jpg" alt="WhatsApp Memory">
+                <div class="caption">cuwwwtieeee</div>
+            </div>
+            <div class="memory-card">
+                <img src="asset/WhatsApp Image 2025-11-30 at 00.58.53_3373c932.jpg" alt="WhatsApp Memory">
+                <div class="caption">jab badminton khelne gye the </div>
+            </div>
+            <div class="memory-card">
+                <img src="asset/WhatsApp Image 2025-11-30 at 00.58.53_907d1d59.jpg" alt="WhatsApp Memory">
+                <div class="caption">Diwaliiiiii</div>
+            </div>
+            <div class="memory-card">
+                <img src="asset/WhatsApp Image 2025-11-30 at 00.58.53_823dce22.jpg" alt="WhatsApp Memory">
+                <div class="caption">khoobsurat</div>
+            </div>
+            <div class="memory-card">
+                <img src="asset/WhatsApp Image 2025-11-30 at 00.58.53_635b328c.jpg" alt="WhatsApp Memory">
+                <div class="caption">patri ke upar wale bridge par</div>
+            </div>
+            <div class="memory-card">
+                <img src="asset/WhatsApp Image 2025-11-30 at 00.58.53_559b4e10.jpg" alt="WhatsApp Memory">
+                <div class="caption">nhi khana amrood</div>
+            </div>
+            <div class="memory-card">
+                <img src="asset/WhatsApp Image 2025-11-30 at 00.58.53_40c22234.jpg" alt="WhatsApp Memory">
+                <div class="caption">ha theek hai dant kanti hi karti raho</div>
+            </div>
+            <div class="memory-card">
+                <img src="asset/WhatsApp Image 2025-11-30 at 00.58.53_38f8982c.jpg" alt="WhatsApp Memory">
+                <div class="caption">achhi t shirt hai bhaii</div>
+            </div>
+        </div>
+        
+        <h2>Birthday Wish from Charu</h2>
+        <div class="wishes">
+            <div class="wish">
+                <div class="wish-header">
+                    <div class="wish-avatar">C</div>
+                    <div>
+                        <div class="wish-author">Dipali</div>
+                        <div class="wish-date">december 3, 2025</div>
+                    </div>
+                </div>
+                <div class="wish-content">
+                    <p>Hey Payallllllllllll! Happy Birthday! 🎂🎉</p>
+                    
+                    <p>On this special day, I want you to know how incredibly grateful I am to have you in my life. You're not just a friend, you're family. You've been there through thick and thin, through my worst days and my best days, and I can't thank you enough for that.</p>
+                    
+                    <p>May you receive everything you prayed for</p>
+                    
+                    <p> jyada senti mat hona , bas hamesha khush raho yrr </p>
+                    <p>Thank you for being you - kind, funny, supportive, and absolutely amazing. Here's to more adventures, more memories, and more years of friendship!</p>
+                    <p>aur yrr thoda woto kheech liya karo jab kahi shadi wadi me jaya karo</p>
+                    <p>shayad thoda jyada ho gya ho , raat me likh rhi hu na to emotions ka shailab aa gya hoga . HAHAHAHA</p>
+                    <p>i know ki tum apni baat kisi se keh nhi pati ho par fir bhi kabhi bhi matlb kabhi bhi kuchh bhi kehna ho , i will be always there for you </p>
+                    <p>lots of love and happiness<br>
+                    Charu ❤️</p>
+                    
+                    <p style="font-style: italic; margin-top: 15px; color: #8B5FBF;">
+                         i used to think forever friendship is myth but "for me foreverfriendship is just love for that person not physically aur virtually together "
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <button id="toFinalBtn">Reveal Your Final Surprise</button>
+    </section>
+
+    <!-- Final Surprise / Gift Reveal -->
+    <section id="final">
+        <h1>Your Special Gift</h1>
+        <p>You mean so much to me, and I wanted to give you something truly special.</p>
+        
+        <div class="emoji-section">
+            <span class="emoji">🎁</span>
+        </div>
+        
+        <div class="gift-box" id="giftBox">
+            <div class="gift-lid"></div>
+        </div>
+        
+        <div id="giftMessage" style="display: none; max-width: 600px;" class="gift-reveal">
+            <div class="special-message">
+                <h3>🎉 SURPRISE! 🎉</h3>
+                <p style="font-size: 1.3rem; margin-bottom: 15px;">
+                    <strong>PLEASE BE ONLINE AT 6:00 PM TODAY!</strong>
+                </p>
+            </div>
+        </div>
+        
+        <button id="toFormBtn" style="display: none;">Share Your Thoughts</button>
+    </section>
+
+    <!-- Form Page -->
+    <section id="form">
+        <div class="form-container">
+            <h2> kuchh kehna haii? </h2>
+            
+            <form id="answerForm">
+                <label for="answer">Vistarit Jawab (Minimum 5 lines):</label><br>
+                <textarea id="answer" name="descriptive_answer" rows="10" required placeholder="Apna jawab yahan likhein..."></textarea><br><br>
+                
+                <input type="submit" value="Jawab Bhejein">
+            </form>
+            
+            <div class="success-message" id="successMessage">
+                Dhanyavaad! Aapka jawab successfully bhej diya gaya hai! 🎉
+            </div>
+        </div>
+    </section>
+
+    <!-- Audio Element -->
+    <audio id="birthdayMusic" loop>
+        <source src="/bdayy/asset/Payal.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <script>
+        // DOM Elements
+        const startBtn = document.getElementById('startBtn');
+        const toGalleryBtn = document.getElementById('toGalleryBtn');
+        const toFinalBtn = document.getElementById('toFinalBtn');
+        const toFormBtn = document.getElementById('toFormBtn');
+        const musicToggle = document.getElementById('musicToggle');
+        const birthdayMusic = document.getElementById('birthdayMusic');
+        const giftBox = document.getElementById('giftBox');
+        const giftMessage = document.getElementById('giftMessage');
+        const answerForm = document.getElementById('answerForm');
+        const successMessage = document.getElementById('successMessage');
+        
+        // Sections
+        const sections = document.querySelectorAll('section');
+        
+        // Navigation Functions
+        function showSection(sectionId) {
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(sectionId).classList.add('active');
+        }
+        
+        // Event Listeners
+        startBtn.addEventListener('click', () => {
+            showSection('animation');
+            createBalloons();
+            createConfetti();
+            birthdayMusic.play();
+        });
+        
+        toGalleryBtn.addEventListener('click', () => {
+            showSection('gallery');
+        });
+        
+        toFinalBtn.addEventListener('click', () => {
+            showSection('final');
+        });
+        
+        toFormBtn.addEventListener('click', () => {
+            showSection('form');
+        });
+        
+        musicToggle.addEventListener('click', () => {
+            if (birthdayMusic.paused) {
+                birthdayMusic.play();
+                musicToggle.innerHTML = '<span>🔊</span>';
+            } else {
+                birthdayMusic.pause();
+                musicToggle.innerHTML = '<span>🔇</span>';
+            }
+        });
+        
+        giftBox.addEventListener('click', () => {
+            giftBox.style.transform = 'scale(1.1)';
+            setTimeout(() => {
+                giftMessage.style.display = 'block';
+                toFormBtn.style.display = 'block';
+            }, 500);
+        });
+        
+        // Video play on hover
+        const memoryCards = document.querySelectorAll('.memory-card');
+        memoryCards.forEach(card => {
+            const video = card.querySelector('video');
+            if (video) {
+                card.addEventListener('mouseenter', () => {
+                    video.play().catch(e => {
+                        card.querySelector('.video-overlay').style.display = 'flex';
+                    });
+                });
+                
+                card.addEventListener('mouseleave', () => {
+                    video.pause();
+                    video.currentTime = 0;
+                });
+                
+                card.addEventListener('click', () => {
+                    if (video.paused) {
+                        video.play();
+                        card.querySelector('.video-overlay').style.display = 'none';
+                    } else {
+                        video.pause();
+                        card.querySelector('.video-overlay').style.display = 'flex';
+                    }
+                });
+            }
+        });
+        
+        // Form Submission
+        answerForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const answer = document.getElementById('answer').value;
+            
+            if (answer.split('\n').length < 5) {
+                alert('Kripya kam se kam 5 lines ka jawab likhein!');
+                return;
+            }
+            
+            console.log('Answer submitted:', answer);
+            alert('Your answer has been recorded! Thank you!');
+            
+            successMessage.style.display = 'block';
+            answerForm.reset();
+            
+            setTimeout(() => {
+                successMessage.style.display = 'none';
+            }, 5000);
+        });
+        
+        // Animation Functions
+        function createBalloons() {
+            const animationSection = document.getElementById('animation');
+            const colors = ['#8B5FBF', '#DCC8F5', '#6B4A8C', '#DCD1A3', '#A78BC9'];
+            
+            for (let i = 0; i < 15; i++) {
+                const balloon = document.createElement('div');
+                balloon.classList.add('balloon');
+                balloon.style.left = Math.random() * 100 + 'vw';
+                balloon.style.background = colors[Math.floor(Math.random() * colors.length)];
+                balloon.style.animationDelay = Math.random() * 5 + 's';
+                animationSection.appendChild(balloon);
+            }
+        }
+        
+        function createConfetti() {
+            const animationSection = document.getElementById('animation');
+            const colors = ['#8B5FBF', '#DCC8F5', '#6B4A8C', '#DCD1A3', '#A78BC9'];
+            
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDelay = Math.random() * 5 + 's';
+                animationSection.appendChild(confetti);
+            }
+        }
+        
+        // Initialize audio volume
+        birthdayMusic.volume = 0.5;
+    </script>
+</body>
+</html>
